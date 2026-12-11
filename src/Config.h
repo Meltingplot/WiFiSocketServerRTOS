@@ -3,7 +3,7 @@
 #ifndef CONFIG_H_INCLUDED
 #define CONFIG_H_INCLUDED
 
-#define VERSION_MAIN	"2.4.2"
+#define VERSION_MAIN	"2.4.3"
 
 #ifdef DEBUG
 #define VERSION_DEBUG	"-D"

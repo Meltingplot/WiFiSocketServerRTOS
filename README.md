@@ -4,7 +4,7 @@ Firmware for Espressif Wi-Fi modules on Duet boards. Based on [DuetWiFiSocketSer
 
 ## Licence
 
-The source files in this project are licensed under GPLv3, see http://www.gnu.org/licenses/gpl-3.0.en.html. The firmware links against code under other licences: the ESP-IDF and ESP8266 RTOS SDK components and the Espressif Wi-Fi and PHY binaries are Apache-2.0, lwIP and wpa_supplicant BSD-3-Clause, FreeRTOS and SPIFFS MIT, and the `HSPI` sources come from the esp8266 core for Arduino under LGPL-2.1-or-later. The generated SBOM lists every one of them with its version.
+The source files in this project are licensed under GPLv3, see http://www.gnu.org/licenses/gpl-3.0.en.html. The firmware links against code under other licences: the ESP-IDF and ESP8266 RTOS SDK components, the Espressif Wi-Fi and PHY binaries and Mbed TLS are Apache-2.0, lwIP, wpa_supplicant and the TLSF allocator BSD-3-Clause, FreeRTOS, the Xtensa port and HAL and SPIFFS MIT, newlib and the GCC runtime under their own licences, and the `HSPI` sources come from the esp8266 core for Arduino under LGPL-2.1-or-later. The generated SBOM lists every one of them with its version.
 
 ## Build
 
@@ -169,9 +169,9 @@ Eclipse and VSCode are supported through plugins. Read more about the plugin set
 
 ## Software bill of materials
 
-`make all` writes `WiFiSocketServerRTOS-<version>-sbom.json`, a CycloneDX 1.6 SBOM covering all four firmware images; `make sbom` regenerates it on its own from whichever targets are currently built. Attach that file to the GitHub release alongside the binaries.
+`make all` writes `WiFiSocketServerRTOS-<version>-sbom.json`, a CycloneDX 1.7 SBOM of all four firmware images with the fields BSI TR-03183-2 requires; `make sbom` regenerates it on its own from whichever targets are currently built. It checks the result with [cyclonedx-cli](https://github.com/CycloneDX/cyclonedx-cli), which must be on the PATH. Attach that file to the GitHub release alongside the binaries, from the same build: it carries their SHA-512 hashes.
 
-The component list comes from the linker map of each image, so only libraries that are really linked in are listed, and the versions are read out of the SDK and toolchain trees at generation time. The SDKs appear as one component each; the upstream projects they bundle (lwIP, Mbed TLS, FreeRTOS, newlib, SPIFFS, wpa_supplicant, the Wi-Fi and PHY blobs) and the third-party sources vendored into `src/` appear as their own.
+The component list comes from the linker maps of the bootloader and application of each image and the dependency records of the build, so only code that is really linked in is listed, down to the headers it was compiled with. The SDKs appear as one component each; the upstream projects they bundle and the third-party sources vendored into `src/` appear as their own, decided by the copyright notices of their files. A linked file that no rule in `tools/generate-sbom.py` covers, or one with the notice of an unknown copyright holder, fails the SBOM.
 
 ## Links
 
